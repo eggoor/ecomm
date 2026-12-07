@@ -179,6 +179,19 @@ static inline int mtx_init(mtx_t *mtx, int type)
 	return rc == 0 ? thrd_success : thrd_error;
 }
 
+static inline int mtx_trylock(mtx_t* mtx)
+{
+	int rc = pthread_mutex_trylock(mtx);
+
+	if (rc == 0)
+		return thrd_success;
+
+	if (rc == EBUSY)
+		return thrd_busy;
+
+	return thrd_error;
+}
+
 static inline int cnd_init(cnd_t* cond)
 {
 	return pthread_cond_init(cond, NULL) == 0 ? thrd_success : thrd_error;
