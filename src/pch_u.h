@@ -5,6 +5,7 @@
 	#include "pch_m.h"
 #elif defined(__linux__) || defined(__linux) || defined(linux)
 	#include "pch_l.h"
+#elif defined(__FreeBSD__)
 #else
 	#error "What the OS?"
 #endif

@@ -23,7 +23,7 @@ elseif(UNIX)
 	)
 	else()
 		list(APPEND SOURCES
-			threads_l.c
+			threads_u.c
 	)
 	endif()
 else()
