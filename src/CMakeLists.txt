@@ -83,6 +83,9 @@ if(WIN32)
 			INTERFACE ECOMM_USE_SHARED
 		)
 	endif()
+elseif(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
+	# threads_u.c names threads, which FreeBSD's libc can't do
+	target_link_libraries(${target_name} PRIVATE pthread)
 endif()
 
 add_library(${target_name}::${target_name} ALIAS ${target_name})
